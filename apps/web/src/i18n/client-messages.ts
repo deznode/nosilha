@@ -32,6 +32,7 @@ export const ADMIN_MESSAGES = [
   "auth.inlinePrompt",
   "chrome",
   "common",
+  "contentActions",
   "contribute.directory",
   "contribute.newsletter",
   "contribute.photoIdentification",

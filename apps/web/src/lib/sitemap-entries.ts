@@ -34,13 +34,8 @@ const STATIC_PAGES: readonly StaticPage[] = [
     priority: 0.7,
     hasPortuguese: hasHistoryLanguage("pt"),
   },
-  // Lists English articles under an English heading in every locale.
-  {
-    path: "/people",
-    changeFrequency: "monthly",
-    priority: 0.7,
-    hasPortuguese: false,
-  },
+  // Lists each person in the page's language where a translation exists.
+  { path: "/people", changeFrequency: "monthly", priority: 0.7 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.5 },
   { path: "/contribute", changeFrequency: "monthly", priority: 0.5 },
   {

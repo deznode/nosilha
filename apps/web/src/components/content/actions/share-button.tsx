@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState, useRef, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -40,6 +41,7 @@ export function ShareButton({
   variant = "icon-with-label",
   onShareSuccess,
 }: ShareButtonProps) {
+  const t = useTranslations("contentActions");
   const [isActive, setIsActive] = useState(false);
   const [isFallbackMenuOpen, setIsFallbackMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -64,7 +66,7 @@ export function ShareButton({
       });
 
       // Show success toast
-      toast.success("Shared successfully!").show();
+      toast.success(t("shared")).show();
       onShareSuccess?.();
     } catch (error) {
       // User cancelled share or error occurred
@@ -91,12 +93,12 @@ export function ShareButton({
   const handleCopyLink = async () => {
     try {
       await navigator.clipboard.writeText(url);
-      toast.success("Link copied!").show();
+      toast.success(t("linkCopied")).show();
       setIsFallbackMenuOpen(false);
       onShareSuccess?.();
     } catch (error) {
       console.error("Failed to copy link:", error);
-      toast.error("Failed to copy link").show();
+      toast.error(t("copyFailed")).show();
     }
   };
 
@@ -111,7 +113,7 @@ export function ShareButton({
       "noopener,noreferrer,width=600,height=400"
     );
     setIsFallbackMenuOpen(false);
-    toast.success("Shared to Facebook!").show();
+    toast.success(t("sharedTo", { platform: "Facebook" })).show();
     onShareSuccess?.();
   };
 
@@ -126,7 +128,7 @@ export function ShareButton({
       "noopener,noreferrer,width=600,height=400"
     );
     setIsFallbackMenuOpen(false);
-    toast.success("Shared to Twitter!").show();
+    toast.success(t("sharedTo", { platform: "Twitter" })).show();
     onShareSuccess?.();
   };
 
@@ -136,7 +138,7 @@ export function ShareButton({
   const shareOptions: ShareOption[] = [
     {
       id: "copy-link",
-      label: "Copy Link",
+      label: t("copyLink"),
       icon: Link,
       action: handleCopyLink,
     },
@@ -197,7 +199,7 @@ export function ShareButton({
           {...scaleAnimation}
           type="button"
           onClick={handleShareClick}
-          aria-label="Share content"
+          aria-label={t("shareLabel")}
           aria-expanded={isFallbackMenuOpen}
           className={`focus-ring flex h-11 w-11 items-center justify-center rounded-full transition-all ${
             isActive || isFallbackMenuOpen
@@ -210,7 +212,9 @@ export function ShareButton({
 
         {/* Label */}
         {variant === "icon-with-label" && (
-          <span className="text-muted mt-1 text-xs font-normal">Share</span>
+          <span className="text-muted mt-1 text-xs font-normal">
+            {t("share")}
+          </span>
         )}
       </div>
 

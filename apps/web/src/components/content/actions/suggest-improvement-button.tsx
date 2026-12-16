@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Lightbulb } from "lucide-react";
@@ -58,6 +59,7 @@ export function SuggestImprovementButton({
   variant = "icon-with-label",
   onSuggestionSuccess,
 }: SuggestImprovementButtonProps) {
+  const t = useTranslations("contentActions");
   const [isOpen, setIsOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
@@ -80,14 +82,16 @@ export function SuggestImprovementButton({
           {...scaleAnimation}
           type="button"
           onClick={() => setIsOpen(true)}
-          aria-label="Suggest improvement"
+          aria-label={t("suggestLabel")}
           className="focus-ring hover:bg-surface-alt bg-surface text-body flex h-11 w-11 items-center justify-center rounded-full transition-colors"
         >
           <Lightbulb className="h-5 w-5" />
         </motion.button>
 
         {variant === "icon-with-label" && (
-          <span className="text-muted mt-1 text-xs font-normal">Suggest</span>
+          <span className="text-muted mt-1 text-xs font-normal">
+            {t("suggest")}
+          </span>
         )}
       </div>
 

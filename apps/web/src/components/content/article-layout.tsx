@@ -1,16 +1,19 @@
 "use client";
 
 import { ReactNode } from "react";
-import { useFormatter } from "next-intl";
+import { clsx } from "clsx";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import {
+  CONTENT_LANGUAGES,
+  HTML_LANG,
+  enabledLocales,
+  type Locale,
+} from "@/i18n/config";
 import { PrintPageWrapper } from "@/components/ui/print-page-wrapper";
 import { BackToTopButton } from "@/components/ui/back-to-top-button";
 import { PageHeader } from "@/components/ui/page-header";
-import {
-  LANGUAGE_NAMES,
-  LANGUAGE_COOKIE_NAME,
-  type Language,
-} from "@/lib/content/translations";
+import { LANGUAGE_NAMES, type Language } from "@/lib/content/translations";
 import { RelatedArticles, RelatedArticleData } from "./related-articles";
 
 interface ArticleLayoutProps {
@@ -46,21 +49,35 @@ export function ArticleLayout({
   relatedArticles = [],
 }: ArticleLayoutProps) {
   const format = useFormatter();
+  const t = useTranslations("article");
+  const locale = useLocale() as Locale;
+  // Only languages with an address get a link; each links to the same path in it.
+  const languageLinks = availableLanguages.flatMap((lang) => {
+    const target = enabledLocales().find(
+      (candidate) => CONTENT_LANGUAGES[candidate] === lang
+    );
+    return target ? [{ lang, locale: target }] : [];
+  });
   return (
     <PrintPageWrapper>
       <article
         className="mx-auto max-w-4xl px-4 py-8"
+        lang={isFallback ? currentLanguage : undefined}
         data-pagefind-body
         data-pagefind-meta={`title:${title}, category:${category}`}
         data-pagefind-filter={`category:${category}, language:${currentLanguage}`}
       >
         {/* Fallback indicator */}
         {isFallback && requestedLanguage && (
-          <div className="border-sobrado-ochre/30 bg-sobrado-ochre/10 mb-6 rounded-lg border p-4">
+          <div
+            className="border-sobrado-ochre/30 bg-sobrado-ochre/10 mb-6 rounded-lg border p-4"
+            lang={HTML_LANG[locale]}
+          >
             <p className="text-sobrado-ochre text-sm">
-              This content is not available in{" "}
-              {LANGUAGE_NAMES[requestedLanguage]}. Showing{" "}
-              {LANGUAGE_NAMES[currentLanguage]} version.
+              {t("fallback", {
+                requested: requestedLanguage,
+                shown: currentLanguage,
+              })}
             </p>
           </div>
         )}
@@ -71,10 +88,12 @@ export function ArticleLayout({
         {/* Article metadata */}
         <div className="text-muted mb-8 flex flex-wrap gap-4 text-sm">
           <span>
-            Published: {format.dateTime(new Date(publishDate), "longDate")}
+            {t("published", {
+              date: format.dateTime(new Date(publishDate), "longDate"),
+            })}
           </span>
-          <span>By {author}</span>
-          <span className="capitalize">{category}</span>
+          <span>{t("by", { author })}</span>
+          <span className="capitalize">{t("category", { category })}</span>
         </div>
 
         {/* Tags */}
@@ -89,22 +108,22 @@ export function ArticleLayout({
           ))}
         </div>
 
-        {/* Language switcher */}
-        {availableLanguages.length > 1 && (
+        {/* Language switcher: path links, one per language with an address */}
+        {languageLinks.length > 1 && (
           <div className="mb-8 flex gap-2">
-            {availableLanguages.map((lang) => (
+            {languageLinks.map(({ lang, locale: target }) => (
               <Link
                 key={lang}
-                href={`/${category}/${slug}?lang=${lang}`}
-                onClick={() => {
-                  // Set cookie to persist language preference (1 year expiry)
-                  document.cookie = `${LANGUAGE_COOKIE_NAME}=${lang}; path=/; max-age=${60 * 60 * 24 * 365}; SameSite=Lax`;
-                }}
-                className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
+                href={`/${category}/${slug}`}
+                locale={target}
+                hrefLang={HTML_LANG[target]}
+                lang={HTML_LANG[target]}
+                className={clsx(
+                  "rounded px-3 py-1.5 text-sm font-medium transition-colors",
                   lang === currentLanguage
                     ? "bg-ocean-blue text-white"
                     : "bg-surface-alt text-body hover:bg-surface"
-                }`}
+                )}
                 aria-current={lang === currentLanguage ? "page" : undefined}
               >
                 {LANGUAGE_NAMES[lang]}
@@ -119,10 +138,7 @@ export function ArticleLayout({
         </div>
 
         {/* Related Articles */}
-        <RelatedArticles
-          articles={relatedArticles}
-          currentLanguage={currentLanguage}
-        />
+        <RelatedArticles articles={relatedArticles} />
 
         <BackToTopButton />
       </article>

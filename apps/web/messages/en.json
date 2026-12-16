@@ -1554,13 +1554,56 @@
       "ogDescription": "Community guidelines for the Nos Ilha platform, celebrating Brava Island's cultural heritage through respectful participation and shared passion."
     },
     "history": {
-      "title": "{title} | Nos Ilha",
+      "title": "{title}",
       "notFound": "History Not Found"
     },
     "article": {
-      "historyTitle": "{title} | History | Nos Ilha",
-      "peopleTitle": "{title} | People | Nos Ilha",
+      "historyTitle": "{title} | History",
+      "peopleTitle": "{title} | People",
       "notFound": "Page Not Found"
     }
+  },
+  "contentActions": {
+    "toolbarLabel": "Content actions",
+    "openMenu": "Open content actions menu",
+    "closeMenu": "Close content actions menu",
+    "share": "Share",
+    "shareLabel": "Share content",
+    "shared": "Shared successfully!",
+    "sharedTo": "Shared to {platform}!",
+    "linkCopied": "Link copied!",
+    "copyFailed": "Failed to copy link",
+    "copyLink": "Copy Link",
+    "copyLinkLabel": "Copy link to clipboard",
+    "print": "Print",
+    "printLabel": "Print page",
+    "suggest": "Suggest",
+    "suggestLabel": "Suggest improvement",
+    "reactionsLabel": "Content reactions",
+    "signInToReact": "Please sign in to react to content",
+    "waitToReact": "Please wait a moment before reacting again",
+    "signInAgain": "Please sign in again to react",
+    "notFound": "Content not found",
+    "reactions": {
+      "love": "React with love",
+      "celebrate": "React to celebrate",
+      "insightful": "Mark as insightful",
+      "support": "Show support"
+    }
+  },
+  "people": {
+    "title": "Historical Figures",
+    "subtitle": "The remarkable individuals who shaped Brava's cultural heritage",
+    "comingSoon": "Coming Soon",
+    "researchTitle": "Research in Progress",
+    "researchBody": "We are conducting careful research to properly document the remarkable individuals who shaped Brava's cultural heritage. Our goal is to present accurate, well-sourced information that honors their legacies.",
+    "invite": "Do you have stories, photos, or information about historical figures from Brava? We'd love to hear from you. <link>Get in touch</link>."
+  },
+  "article": {
+    "fallback": "This content is not available in {requested, select, pt {Portuguese} en {English} other {this language}}. Showing {shown, select, pt {Portuguese} en {English} other {the original}} version.",
+    "published": "Published: {date}",
+    "by": "By {author}",
+    "category": "{category, select, people {people} history {history} other {{category}}}",
+    "related": "Related Articles"
   }
 }

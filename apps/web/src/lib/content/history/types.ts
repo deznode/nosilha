@@ -82,11 +82,77 @@ export interface HistoryPageMetadata {
 }
 
 /**
+ * Running text may carry `<em>` and `<strong>` tags, rendered by `RichText`.
+ * Nothing else is parsed: other markup shows as typed.
+ */
+export type RichString = string;
+
+export interface Callout {
+  title: string;
+  body: RichString;
+}
+
+/** A card with a main paragraph and an optional smaller note under it. */
+export interface ProseCard {
+  title: string;
+  body: RichString;
+  note?: RichString;
+}
+
+/**
+ * The page's own text: headings, the long-form chapters between the data-driven
+ * blocks, and the labels the page passes to shared components.
+ */
+export interface HistoryProse {
+  page: {
+    title: string;
+    subtitle: string;
+    heroImageAlt: string;
+    /** Shared and suggested-edit title for the content toolbar. */
+    toolbarTitle: string;
+  };
+  introduction: RichString[];
+  origins: {
+    title: string;
+    lead: string;
+    columns: { title: string; paragraphs: RichString[] }[];
+    callout: Callout;
+  };
+  chaptersTitle: string;
+  whaling: {
+    title: string;
+    feature: { title: string; paragraphs: RichString[]; imageAlt: string };
+    packetTrade: {
+      title: string;
+      body: RichString;
+      ships: { name: string; text: string }[];
+    };
+    lifeline: ProseCard;
+    callout: Callout;
+  };
+  traditionsTitle: string;
+  figuresSection: { title: string; subtitle: string; linkText: string };
+  timelineTitle: string;
+  contemporary: {
+    title: string;
+    cards: ProseCard[];
+    callout: Callout;
+  };
+  explore: {
+    title: string;
+    body: string;
+    landmarksLink: string;
+    mapLink: string;
+  };
+}
+
+/**
  * Complete history page data structure
  */
 export interface HistoryPageData {
   metadata: HistoryPageMetadata;
   hero: Hero;
+  prose: HistoryProse;
   sections: ThematicSection[];
   figures: HistoricalFigure[];
   timeline: TimelineEvent[];

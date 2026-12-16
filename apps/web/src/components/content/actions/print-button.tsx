@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "framer-motion";
 import { Printer } from "lucide-react";
 import { iconButtonTap } from "@/lib/animation";
@@ -36,6 +37,7 @@ export function PrintButton({
   variant = "icon-with-label",
   onPrintTriggered,
 }: PrintButtonProps) {
+  const t = useTranslations("contentActions");
   const prefersReducedMotion = useReducedMotion();
 
   /**
@@ -62,14 +64,16 @@ export function PrintButton({
         {...scaleAnimation}
         type="button"
         onClick={handlePrint}
-        aria-label="Print page"
+        aria-label={t("printLabel")}
         className="focus-ring hover:bg-surface-alt bg-surface text-body flex h-11 w-11 items-center justify-center rounded-full transition-colors"
       >
         <Printer className="h-5 w-5" />
       </motion.button>
 
       {variant === "icon-with-label" && (
-        <span className="text-muted mt-1 text-xs font-normal">Print</span>
+        <span className="text-muted mt-1 text-xs font-normal">
+          {t("print")}
+        </span>
       )}
     </div>
   );

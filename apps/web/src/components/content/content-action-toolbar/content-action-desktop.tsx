@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ContentActionDesktopProps } from "@/types/content-action-toolbar/component-props";
 import { ReactionButtons } from "@/components/content/actions/reaction-buttons";
 import { ShareButton } from "@/components/content/actions/share-button";
@@ -43,12 +44,13 @@ export function ContentActionDesktop({
   onReactionToggle,
   isVisible = true,
 }: ContentActionDesktopProps) {
+  const t = useTranslations("contentActions");
   const prefersReducedMotion = useReducedMotion();
 
   return (
     <motion.div
       role="toolbar"
-      aria-label="Content actions"
+      aria-label={t("toolbarLabel")}
       aria-hidden={!isVisible}
       className="fixed top-1/2 left-4 z-40 -translate-y-1/2"
       style={{ pointerEvents: isVisible ? "auto" : "none" }}

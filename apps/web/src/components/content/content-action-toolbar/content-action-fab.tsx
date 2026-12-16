@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ContentActionFABProps } from "@/types/content-action-toolbar/component-props";
@@ -55,6 +56,7 @@ export function ContentActionFAB({
   onReactionToggle,
   isVisible = true,
 }: ContentActionFABProps) {
+  const t = useTranslations("contentActions");
   const [isExpanded, setIsExpanded] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const fabRef = useRef<HTMLDivElement>(null);
@@ -204,11 +206,7 @@ export function ContentActionFAB({
         }
         type="button"
         onClick={handleToggle}
-        aria-label={
-          isExpanded
-            ? "Close content actions menu"
-            : "Open content actions menu"
-        }
+        aria-label={isExpanded ? t("closeMenu") : t("openMenu")}
         aria-expanded={isExpanded}
         className="bg-ocean-blue focus:ring-ocean-blue shadow-floating flex h-14 w-14 items-center justify-center rounded-full text-white transition-transform hover:scale-105 focus:ring-2 focus:ring-offset-2 focus:outline-none"
       >
