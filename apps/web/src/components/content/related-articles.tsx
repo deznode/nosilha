@@ -1,9 +1,9 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { Card, CardGrid } from "@/components/content/card";
-import { Language } from "@/lib/content/translations";
 
 export interface RelatedArticleData {
   slug: string;
@@ -16,13 +16,10 @@ export interface RelatedArticleData {
 
 interface RelatedArticlesProps {
   articles: RelatedArticleData[];
-  currentLanguage: Language;
 }
 
-export function RelatedArticles({
-  articles,
-  currentLanguage,
-}: RelatedArticlesProps) {
+export function RelatedArticles({ articles }: RelatedArticlesProps) {
+  const t = useTranslations("article");
   if (!articles || articles.length === 0) {
     return null;
   }
@@ -30,13 +27,13 @@ export function RelatedArticles({
   return (
     <div className="border-border-primary mt-12 border-t pt-12">
       <h3 className="text-text-primary mb-6 text-2xl font-bold">
-        Related Articles
+        {t("related")}
       </h3>
       <CardGrid columns={3}>
         {articles.map((article) => (
           <Link
             key={article.slug}
-            href={`/${article.category}/${article.slug}?lang=${currentLanguage}`}
+            href={`/${article.category}/${article.slug}`}
             className="group block h-full"
           >
             <Card className="h-full transition-transform hover:-translate-y-1 hover:shadow-md">

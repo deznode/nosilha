@@ -44,6 +44,135 @@ export const historyData: HistoryPageData = {
       "From Vila Nova Sintra's heights, discover the rich tapestry of Brava Island",
   },
 
+  prose: {
+    page: {
+      title: "Our Island, Our Story",
+      subtitle:
+        "Settled by refugees from a volcanic eruption, immortalized by a poet's pen, and carried across oceans by whalers and dreamers — Brava's story begins here.",
+      heroImageAlt:
+        "Historical timeline of Brava Island from discovery to present day",
+      toolbarTitle: "History & Heritage",
+    },
+
+    introduction: [
+      'Brava Island occupies a unique position in Cape Verdean history—a place where geography and circumstance converged to create something extraordinary. Known by the Portuguese name "Brava" (wild) for its formidable volcanic terrain, it earned the gentler title <em>Ilha das Flores</em> (Island of Flowers) for the relative abundance of its mist-fed valleys compared to the more arid neighboring islands.',
+      "At just 62.5 square kilometers, Brava is the smallest inhabited island in the Cape Verde archipelago, yet it has produced a cultural and political influence disproportionate to its size. This phenomenon stems from a defining moment in 1680 when a catastrophic eruption of Pico do Fogo forced thousands of refugees from the neighboring island to seek sanctuary on Brava's shores. Unlike most colonial settlements founded through conquest, Brava's society was forged through collective compassion and survival.",
+      'From Vila Nova Sintra, the mountain capital established around 1700 as protection against coastal pirate raids, the island\'s entire history unfolds. The American whaling industry of the 18th and 19th centuries transformed Brava from an isolated Portuguese colony into a transnational community, with ships carrying Bravense men to New England ports and eventually establishing the "Brava Packet Trade" that would bind families across the Atlantic for generations. This maritime connection gave birth to the profound cultural sentiment of <em>sodade</em>—the bittersweet longing that defines the Cape Verdean experience of separation and remembrance.',
+    ],
+
+    origins: {
+      title: "A Land Born of Fire: From Submarine Birth to Refuge Island",
+      lead: "The dramatic landscape you see from Vila Nova Sintra today tells an ancient story of fire, sea, and human resilience.",
+      columns: [
+        {
+          title: "Geological Genesis",
+          paragraphs: [
+            "Brava's story begins in the ocean depths 2-3 million years ago, when it formed as a submarine volcano, its foundation built from pillow lavas and hyaloclastites—the unmistakable signatures of underwater eruptions where molten rock meets cold seawater.",
+            "Around 250,000 years ago, a violent new phase began with highly explosive volcanism above sea level, creating the pyroclastic deposits and steep-sided topography that characterizes the island today. Though no historical eruptions are recorded, persistent seismic activity and youthful volcanic features mean Brava cannot be considered extinct.",
+            "This geological restlessness creates a landscape of precarious beauty—the very ground beneath one's feet is untrustworthy, perhaps contributing to the cultural phenomenon of <em>sodade</em>, that deep melancholy and longing for stability.",
+          ],
+        },
+        {
+          title: "The Great Migration of 1680",
+          paragraphs: [
+            "Portuguese explorer Diogo Afonso discovered uninhabited Brava in 1462. The first organized settlement began in 1573 under commander Martinho Pereira, with a more significant wave of settlers from Madeira and the Azores arriving around 1620. The island's destiny changed forever in 1680 when Mount Fogo's catastrophic eruption engulfed the neighboring island in ash, destroying farmland and forcing a desperate mass exodus.",
+            "Brava, with its fertile valleys and fresh water, became the primary sanctuary. This sudden influx established deep demographic links—to this day, most Bravan families can trace their origins to Fogo, whether wealthy European landowners or the enslaved people they brought with them.",
+            "Frequent pirate attacks along the coast soon compelled the refugees to seek safety inland, leading to the founding of the capital, Vila Nova Sintra, around 1700, nestled securely at over 500 meters elevation.",
+          ],
+        },
+      ],
+      callout: {
+        title: "A Community Forged by Compassion",
+        body: "Unlike many colonial settlements built through conquest, Brava's society was forged through an act of collective compassion and survival. This refugee foundation created a unique cultural DNA of resilience, community solidarity, and acceptance of otherness that continues to define the island's character today.",
+      },
+    },
+
+    chaptersTitle: "Chapters of Brava's Story",
+
+    whaling: {
+      title: "The Yankee Connection: Whaling & Maritime Heritage",
+      feature: {
+        title: "An Engine of Globalization",
+        paragraphs: [
+          "From the late 18th century, American whaling ships from New Bedford and other New England ports began frequenting Cape Verdean waters as part of their trans-Atlantic routes to Pacific hunting grounds. Brava's sheltered harbors at Fajã d'Água and Furna became essential provisioning stops, where vessels could replenish fresh water, supplies, and—crucially—crew.",
+          "This maritime traffic created an unintentional engine of globalization that permanently broke Brava's isolation. Yankee captains, recognizing exceptional maritime skills among local men, began systematic recruitment. For Bravans facing recurring cycles of drought, famine, and poverty, a berth on a whaleship offered wages and a chance at a new life.",
+          'This recruitment transformed Brava from an isolated Portuguese colony into a transnational community, perceived as more "European" and less "African" than its neighbors due to these deep American connections.',
+        ],
+        imageAlt:
+          "Historic whaling vessel representing the maritime connection between Brava and New England",
+      },
+      packetTrade: {
+        title: 'The "Brava Packet Trade"',
+        body: 'As whaling declined, old whaling vessels were converted into "packet ships" that formalized emigration patterns with regular service between Brava and New England. These aging but treasured vessels became the lifeline of a transnational community, carrying passengers, mail, cargo, and the emotional threads binding families across the Atlantic.',
+        ships: [
+          {
+            name: "Nellie May",
+            text: "Endured a harrowing 90-day crossing in 1893",
+          },
+          {
+            name: "Valkyria",
+            text: 'Known as the "Queen of the Cape Verde Packets"',
+          },
+          {
+            name: "Ernestina",
+            text: "Famous Grand Banks schooner turned packet ship",
+          },
+          {
+            name: "Regular Routes",
+            text: "Seasonal service connecting Brava to New Bedford, Boston",
+          },
+        ],
+      },
+      lifeline: {
+        title: "A Transnational Lifeline",
+        body: "For over a century, whaling and packet trade became Brava's principal industry, creating seasonal rhythms that persist today. Ships arrived in spring bringing workers for American cranberry bogs and textile mills, returning in autumn with American goods, letters from family, and crucial remittances that became a pillar of the local economy.",
+        note: "This wasn't merely commerce—it was the vital circulatory system of a community that existed simultaneously on both sides of the Atlantic. The flow of people, money, goods, and cultural exchange created an identity that was neither fully Cape Verdean nor American, but uniquely Bravan.",
+      },
+      callout: {
+        title: "Living Legacy",
+        body: "This maritime heritage lives on today in the widespread use of English on the island, the prevalence of American goods, the architectural influence visible in Vila Nova Sintra's well-maintained homes (funded by diaspora remittances), and the enduring family connections that bind Brava to Massachusetts communities. The whaling era created not just economic ties but a cultural bridge that continues to span the Atlantic.",
+      },
+    },
+
+    traditionsTitle: "Living Traditions: The Cultural DNA of Brava",
+
+    figuresSection: {
+      title: "Cultural Architects of Brava",
+      subtitle:
+        "Discover the remarkable individuals whose extraordinary contributions far exceed the island's small size, creating a legacy that defines Cape Verdean cultural identity",
+      linkText: "Explore All Historical Figures",
+    },
+
+    timelineTitle: "Key Historical Periods",
+
+    contemporary: {
+      title: "Contemporary Brava: Heritage & Innovation",
+      cards: [
+        {
+          title: "The Diaspora Continues to Lead",
+          body: "Brava's pattern of producing leaders with outsized influence continues today. From Massachusetts State Senator Vinny deMacedo to Albany County District Attorney David Soares, Bravense descendants achieve prominent positions in American civic life while maintaining deep homeland connections through remittances, cultural preservation, and return visits.",
+          note: "Contemporary artists like Gardenia Benrós and Vuca Pinheiro bridge traditional and modern expression, with recent works explicitly honoring Eugénio Tavares and reviving traditional mandolin music for global audiences.",
+        },
+        {
+          title: "Innovation from Isolation",
+          body: "Brava's contemporary challenges mirror its historical patterns: geographic isolation (airport closed since 2004), economic constraints, and climate vulnerability. Yet the island is pioneering innovative solutions, including cloud water collection projects that leverage its unique microclimate to address water scarcity.",
+          note: "Modern preservation efforts focus on documenting traditional ecological knowledge, maintaining architectural heritage (Vila Nova Sintra is on UNESCO's tentative list), and developing sustainable tourism that preserves the authentic atmosphere that makes Brava unique.",
+        },
+      ],
+      callout: {
+        title: "The Paradox Continues",
+        body: 'Today, Brava remains true to its paradoxical nature: a "wild" island known for flowers, a tiny community with global influence, an isolated place that created transnational identity. Its greatest challenge—geographic isolation—is also its greatest asset, preserving an authentic atmosphere in an increasingly homogenized world. The future lies in embracing this distinctiveness, turning isolation into a compelling invitation for those seeking genuine cultural connection.',
+      },
+    },
+
+    explore: {
+      title: "Continue Your Journey Through Brava",
+      body: "Explore the people, places, and living traditions that make this remarkable island's history tangible today.",
+      landmarksLink: "Historical Landmarks",
+      mapLink: "Explore the Map",
+    },
+  },
+
   sections: [
     {
       title: "Volcanic Foundations",
@@ -59,7 +188,7 @@ export const historyData: HistoryPageData = {
       description: "The birthplace of morna music and Crioulo literature",
       icon: "MusicalNoteIcon",
       content:
-        "Brava transformed from a place of refuge into the cultural heart of Cape Verde. Here, Eugénio Tavares revolutionized the morna from satirical to soulful, creating the emotional template for the nation's music. His pioneering use of Brava Crioulo as a literary language elevated the vernacular to high art, giving voice to the universal Cape Verdean experience of *sodade*—the profound longing that defines the diaspora experience. The island's cultural contributions far exceed its small size, earning it recognition as the 'Island of Flowers'.",
+        "Brava transformed from a place of refuge into the cultural heart of Cape Verde. Here, Eugénio Tavares revolutionized the morna from satirical to soulful, creating the emotional template for the nation's music. His pioneering use of Brava Crioulo as a literary language elevated the vernacular to high art, giving voice to the universal Cape Verdean experience of *sodade*—the profound longing that defines the diaspora experience. The island's cultural contributions far exceed its small size.",
       image: "/images/history/brava-culture.webp",
       imageCourtesy: "Cabo Verde & a Música",
     },
@@ -121,7 +250,7 @@ export const historyData: HistoryPageData = {
       date: "Late 1700s",
       title: "The Whaling Connection",
       description:
-        "American whaling ships from New England begin using Brava's sheltered harbors at Fajã de Água and Furna as provisioning stops on trans-Atlantic routes to Pacific hunting grounds. Impressed by Bravense maritime skills, Yankee captains begin systematic recruitment, creating the foundation for over a century of transnational community.",
+        "American whaling ships from New England begin using Brava's sheltered harbors at Fajã d'Água and Furna as provisioning stops on trans-Atlantic routes to Pacific hunting grounds. Impressed by Bravense maritime skills, Yankee captains begin systematic recruitment, creating the foundation for over a century of transnational community.",
     },
     {
       date: "1800s",

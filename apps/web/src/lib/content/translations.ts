@@ -7,11 +7,6 @@ export const SUPPORTED_LANGUAGES = ["en", "pt", "kea", "fr"] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
 
 /**
- * Cookie name for language preference
- */
-export const LANGUAGE_COOKIE_NAME = "nosilha-lang";
-
-/**
  * Language display names
  */
 export const LANGUAGE_NAMES: Record<Language, string> = {
@@ -216,66 +211,4 @@ export function getArticlesNeedingAttention(
   });
 
   return needsAttention;
-}
-
-/**
- * Parse Accept-Language header and return best matching supported language
- */
-export function parseAcceptLanguage(
-  acceptLanguage: string | null
-): Language | null {
-  if (!acceptLanguage) return null;
-
-  // Parse Accept-Language header (e.g., "pt-BR,pt;q=0.9,en;q=0.8")
-  const languages = acceptLanguage
-    .split(",")
-    .map((lang) => {
-      const [code, qValue] = lang.trim().split(";q=");
-      return {
-        code: code.split("-")[0].toLowerCase(), // Get primary language code
-        q: qValue ? parseFloat(qValue) : 1.0,
-      };
-    })
-    .sort((a, b) => b.q - a.q);
-
-  // Find first supported language
-  for (const { code } of languages) {
-    if (SUPPORTED_LANGUAGES.includes(code as Language)) {
-      return code as Language;
-    }
-  }
-
-  return null;
-}
-
-/**
- * Detect language from multiple sources with priority:
- * 1. URL parameter (explicit override)
- * 2. Cookie (user preference)
- * 3. Accept-Language header (browser default)
- * 4. Default to English
- */
-export function detectLanguage(
-  urlParam: string | undefined,
-  cookieValue: string | undefined,
-  acceptLanguage: string | null
-): Language {
-  // 1. URL parameter takes highest priority
-  if (urlParam && SUPPORTED_LANGUAGES.includes(urlParam as Language)) {
-    return urlParam as Language;
-  }
-
-  // 2. Cookie (user's saved preference)
-  if (cookieValue && SUPPORTED_LANGUAGES.includes(cookieValue as Language)) {
-    return cookieValue as Language;
-  }
-
-  // 3. Accept-Language header
-  const browserLang = parseAcceptLanguage(acceptLanguage);
-  if (browserLang) {
-    return browserLang;
-  }
-
-  // 4. Default to English
-  return "en";
 }

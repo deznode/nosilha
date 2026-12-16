@@ -9,7 +9,7 @@ import type { Language } from "../translations";
 import type { HistoryPageData } from "./types";
 
 // Track which languages have content files
-const AVAILABLE_HISTORY_LANGUAGES: Language[] = ["en"];
+const AVAILABLE_HISTORY_LANGUAGES: Language[] = ["en", "pt"];
 
 /**
  * Get history page data for a specific language
@@ -62,4 +62,5 @@ export type {
   IconGridItem,
   Statistic,
   HistoryPageMetadata,
+  HistoryProse,
 } from "./types";

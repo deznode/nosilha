@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import clsx from "clsx";
@@ -47,6 +48,7 @@ export function ReactionButtons({
   orientation = "horizontal",
   onReactionToggle,
 }: ReactionButtonsProps) {
+  const t = useTranslations("contentActions");
   const [pendingReaction, setPendingReaction] = useState<string | null>(null);
   const [animatingReaction, setAnimatingReaction] = useState<string | null>(
     null
@@ -64,7 +66,7 @@ export function ReactionButtons({
   const handleReactionClick = async (reactionId: string) => {
     // Prevent interaction if not authenticated
     if (!isAuthenticated || !session?.access_token) {
-      toast.error("Please sign in to react to content").duration(5000).show();
+      toast.error(t("signInToReact")).duration(5000).show();
       return;
     }
 
@@ -75,7 +77,7 @@ export function ReactionButtons({
 
     // Prevent clicks during rate limit cooldown
     if (isRateLimited) {
-      toast.error("Please wait a moment before reacting again").show();
+      toast.error(t("waitToReact")).show();
       return;
     }
 
@@ -131,7 +133,7 @@ export function ReactionButtons({
 
       // Handle specific error codes
       if (status === 401) {
-        toast.error("Please sign in again to react").duration(5000).show();
+        toast.error(t("signInAgain")).duration(5000).show();
       } else if (status === 429) {
         // Rate limit exceeded - enforce cooldown period
         setIsRateLimited(true);
@@ -147,7 +149,7 @@ export function ReactionButtons({
           setIsRateLimited(false);
         }, 60000);
       } else if (status === 404) {
-        toast.error("Content not found").duration(5000).show();
+        toast.error(t("notFound")).duration(5000).show();
       } else {
         toast
           .error("Failed to submit reaction. Please try again")
@@ -167,7 +169,7 @@ export function ReactionButtons({
   return (
     <div
       role="group"
-      aria-label="Content reactions"
+      aria-label={t("reactionsLabel")}
       className={clsx(
         "flex gap-2",
         orientation === "vertical" ? "flex-col" : "flex-row"
