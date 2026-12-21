@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link as LinkIcon } from "lucide-react";
@@ -41,6 +42,7 @@ export function CopyLinkButton({
   variant = "icon-with-label",
   onCopySuccess,
 }: CopyLinkButtonProps) {
+  const t = useTranslations("contentActions");
   const [isActive, setIsActive] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const toast = useToast();
@@ -56,7 +58,7 @@ export function CopyLinkButton({
       setIsActive(true);
 
       // Show success toast
-      toast.success("Link copied!").show();
+      toast.success(t("linkCopied")).show();
 
       // Call success callback
       onCopySuccess?.();
@@ -67,7 +69,7 @@ export function CopyLinkButton({
       }, 300);
     } catch (error) {
       console.error("Failed to copy link:", error);
-      toast.error("Failed to copy link").show();
+      toast.error(t("copyFailed")).show();
     }
   };
 
@@ -84,7 +86,7 @@ export function CopyLinkButton({
         {...scaleAnimation}
         type="button"
         onClick={handleCopyLink}
-        aria-label="Copy link to clipboard"
+        aria-label={t("copyLinkLabel")}
         className={`focus-ring flex h-11 w-11 cursor-pointer items-center justify-center rounded-full transition-all ${
           isActive
             ? "bg-ocean-blue text-white"
@@ -95,7 +97,9 @@ export function CopyLinkButton({
       </motion.button>
 
       {variant === "icon-with-label" && (
-        <span className="text-muted mt-1 text-xs font-normal">Copy Link</span>
+        <span className="text-muted mt-1 text-xs font-normal">
+          {t("copyLink")}
+        </span>
       )}
     </div>
   );

@@ -97,13 +97,22 @@ describe("staticSitemapEntries", () => {
   it("lists the pages whose body stays English in English only", () => {
     const entries = staticSitemapEntries(LOCALES, NOW);
 
-    // `/history` has no Portuguese text yet, and `/people` lists English articles.
-    for (const path of ["/privacy", "/terms", "/history", "/people"]) {
+    for (const path of ["/privacy", "/terms"]) {
       expect(urls(entries)).toContain(`${BASE}${path}`);
       expect(urls(entries)).not.toContain(`${BASE}/pt${path}`);
       expect(
         entries.find((entry) => entry.url === `${BASE}${path}`)?.alternates
       ).toBeUndefined();
+    }
+  });
+});
+
+describe("editorial pages (spec 041 FR-007)", () => {
+  it("lists /history and /people in both languages", () => {
+    const entries = staticSitemapEntries(LOCALES, NOW);
+    for (const path of ["/history", "/people"]) {
+      expect(urls(entries)).toContain(`${BASE}${path}`);
+      expect(urls(entries)).toContain(`${BASE}/pt${path}`);
     }
   });
 });

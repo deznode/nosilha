@@ -1554,13 +1554,56 @@
       "ogDescription": "Regras da comunidade da plataforma Nos Ilha, que celebra o património cultural da ilha Brava com participação respeitosa e paixão partilhada."
     },
     "history": {
-      "title": "{title} | Nos Ilha",
+      "title": "{title}",
       "notFound": "História não encontrada"
     },
     "article": {
-      "historyTitle": "{title} | História | Nos Ilha",
-      "peopleTitle": "{title} | Personalidades | Nos Ilha",
+      "historyTitle": "{title} | História",
+      "peopleTitle": "{title} | Personalidades",
       "notFound": "Página não encontrada"
     }
+  },
+  "contentActions": {
+    "toolbarLabel": "Ações do conteúdo",
+    "openMenu": "Abrir o menu de ações",
+    "closeMenu": "Fechar o menu de ações",
+    "share": "Partilhar",
+    "shareLabel": "Partilhar o conteúdo",
+    "shared": "Partilhado!",
+    "sharedTo": "Partilhado no {platform}!",
+    "linkCopied": "Ligação copiada!",
+    "copyFailed": "Não foi possível copiar a ligação",
+    "copyLink": "Copiar ligação",
+    "copyLinkLabel": "Copiar a ligação para a área de transferência",
+    "print": "Imprimir",
+    "printLabel": "Imprimir a página",
+    "suggest": "Sugerir",
+    "suggestLabel": "Sugerir uma melhoria",
+    "reactionsLabel": "Reações ao conteúdo",
+    "signInToReact": "Inicia sessão para reagir",
+    "waitToReact": "Espera um momento antes de reagires outra vez",
+    "signInAgain": "Inicia sessão outra vez para reagir",
+    "notFound": "Conteúdo não encontrado",
+    "reactions": {
+      "love": "Reagir com amor",
+      "celebrate": "Reagir para celebrar",
+      "insightful": "Marcar como esclarecedor",
+      "support": "Mostrar apoio"
+    }
+  },
+  "people": {
+    "title": "Personalidades",
+    "subtitle": "As figuras notáveis que moldaram o património cultural da Brava",
+    "comingSoon": "Em breve",
+    "researchTitle": "Investigação em curso",
+    "researchBody": "Estamos a investigar com cuidado para documentar bem as figuras notáveis que moldaram o património cultural da Brava. O nosso objetivo é apresentar informação rigorosa e com fontes, que honre o seu legado.",
+    "invite": "Tens histórias, fotografias ou informação sobre figuras históricas da Brava? Gostávamos muito de te ouvir. <link>Contacta-nos</link>."
+  },
+  "article": {
+    "fallback": "Este conteúdo ainda não está disponível em {requested, select, pt {português} en {inglês} other {esta língua}}. Mostramos a versão em {shown, select, pt {português} en {inglês} other {original}}.",
+    "published": "Publicado: {date}",
+    "by": "Por {author}",
+    "category": "{category, select, people {personalidades} history {história} other {{category}}}",
+    "related": "Artigos relacionados"
   }
 }

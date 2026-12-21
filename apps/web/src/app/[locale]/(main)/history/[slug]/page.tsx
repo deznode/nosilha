@@ -1,44 +1,34 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { withLocaleMetadata } from "@/lib/metadata";
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { cacheLife } from "next/cache";
-import { headers, cookies } from "next/headers";
 import { Article } from "@/components/content/article";
-import { ArchiveSkeleton } from "@/components/ui/archive-skeleton";
+import { PageMessages } from "@/i18n/page-messages";
+import type { Locale } from "@/i18n/config";
 import { pages } from "@/.velite";
-import {
-  getBestLanguage,
-  detectLanguage,
-  type Language,
-  LANGUAGE_COOKIE_NAME,
-} from "@/lib/content/translations";
+import { resolveArticle } from "@/lib/content/articles";
+import type { Language } from "@/lib/content/translations";
+const CATEGORY = "history";
 
 interface PageProps {
   params: Promise<{
     slug: string;
   }>;
-  searchParams: Promise<{
-    lang?: string;
-  }>;
 }
-
-// Get pages for this category
-const categoryPages = pages.filter((p) => p.category === "history");
-
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const locale = (await getLocale()) as Locale;
   const t = await getTranslations("metadata.article");
-  const page = categoryPages.find(
-    (p) => p.slug === slug && p.language === "en"
-  );
+  const article = resolveArticle(pages, CATEGORY, slug, locale);
 
-  if (!page) {
+  if (!article) {
     return { title: t("notFound") };
   }
+
+  const { page } = article;
 
   return withLocaleMetadata(
     {
@@ -62,74 +52,34 @@ export async function generateMetadata({
       },
     },
     {
-      path: `/history/${slug}`,
-      locale: await getLocale(),
-      hasPortuguese: categoryPages.some(
-        (p) => p.slug === slug && p.language === "pt"
-      ),
+      path: `/${CATEGORY}/${slug}`,
+      locale,
+      hasPortuguese: article.hasPortuguese,
     }
   );
 }
 
-export default function HistoryPage({ params, searchParams }: PageProps) {
-  return (
-    <Suspense fallback={<ArchiveSkeleton />}>
-      <HistoryForLanguage params={params} searchParams={searchParams} />
-    </Suspense>
-  );
-}
-
-async function HistoryForLanguage({ params, searchParams }: PageProps) {
+export default async function HistoryArticlePage({ params }: PageProps) {
   const { slug } = await params;
-  const { lang } = await searchParams;
-
-  // Resolve language outside cache boundary (uses headers/cookies)
-  const availableLanguages = categoryPages
-    .filter((p) => p.slug === slug)
-    .map((p) => p.language as Language);
-
-  if (availableLanguages.length === 0) {
-    notFound();
-  }
-
-  const headersList = await headers();
-  const cookieStore = await cookies();
-  const acceptLanguage = headersList.get("accept-language");
-  const cookieValue = cookieStore.get(LANGUAGE_COOKIE_NAME)?.value;
-
-  const requestedLang = detectLanguage(lang, cookieValue, acceptLanguage);
-  const bestLang = getBestLanguage(requestedLang, availableLanguages);
-
-  if (!bestLang) {
-    notFound();
-  }
-
-  return cachedHistorySlugContent(
-    slug,
-    bestLang,
-    requestedLang,
-    availableLanguages
-  );
+  const page = await cachedArticle(slug);
+  return <PageMessages namespaces={["article", "common"]}>{page}</PageMessages>;
 }
 
-async function cachedHistorySlugContent(
-  slug: string,
-  bestLang: Language,
-  requestedLang: Language,
-  availableLanguages: Language[]
-) {
+async function cachedArticle(slug: string) {
   "use cache";
   cacheLife("content");
 
-  const page = categoryPages.find(
-    (p) => p.slug === slug && p.language === bestLang
+  const article = resolveArticle(
+    pages,
+    CATEGORY,
+    slug,
+    (await getLocale()) as Locale
   );
-
-  if (!page) {
+  if (!article) {
     notFound();
   }
 
-  const isFallback = bestLang !== requestedLang;
+  const { page } = article;
 
   return (
     <Article
@@ -144,9 +94,12 @@ async function cachedHistorySlugContent(
       coverImage={page.coverImage}
       code={page.content}
       language={page.language as Language}
-      availableLanguages={availableLanguages}
-      isFallback={isFallback}
-      requestedLanguage={isFallback ? requestedLang : undefined}
+      availableLanguages={article.availableLanguages}
+      isFallback={article.isFallback}
+      requestedLanguage={
+        article.isFallback ? article.requestedLanguage : undefined
+      }
+      relatedArticles={article.relatedArticles}
     />
   );
 }

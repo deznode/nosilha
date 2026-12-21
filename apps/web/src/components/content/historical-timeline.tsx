@@ -18,11 +18,13 @@ export interface TimelineEvent {
 
 interface HistoricalTimelineProps {
   events: TimelineEvent[];
+  title?: string;
   className?: string;
 }
 
 export function HistoricalTimeline({
   events,
+  title = "Key Historical Periods",
   className,
 }: HistoricalTimelineProps) {
   return (
@@ -33,7 +35,7 @@ export function HistoricalTimeline({
         viewport={{ once: true }}
         className="text-text-primary mb-8 text-center font-serif text-2xl font-bold"
       >
-        Key Historical Periods
+        {title}
       </motion.h3>
 
       <div className="space-y-6">
