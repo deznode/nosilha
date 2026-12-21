@@ -7,15 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-21
+
 ### Added
 
-- **Shareable records (spec 040)** — shared links to photographs, films and towns preview with the record's own image and carry a tag so visits from shares can be counted; share controls with a prefilled message on photographs, films and town pages, and "Ask someone who might know" on photographs with something missing; a visitor arriving from a shared link sees one line of orientation and a way onward, and an ask link puts the question beside the photograph (#246, #250)
-- "Who is in it?" on the identification sheet for photographs and films
+- **Portuguese (spec 041)** — the public site in European Portuguese under `/pt`, with locale routing through next-intl, an EN/PT language control in every bar that remembers the choice, canonical and `hreflang` alternates in page metadata and the sitemap, and an "English only" notice on privacy and terms; archive records stay in English and are marked `lang="en"` (#255, #258)
+- Portuguese history page and Portuguese articles on Eugénio Tavares and Daddy Grace; the history prose moved from JSX into typed per-language data, and article pages share one layout (#276)
+- **Shareable records (spec 040)** — shared links to photographs, films and towns preview with the record's own image and carry a tag so visits from shares can be counted; share controls with a prefilled message on photographs, films and town pages, and "Ask someone who might know" on photographs with something missing; a visitor arriving from a shared link sees one line of orientation and a way onward, and an ask link puts the question beside the photograph (#246, #250, #251)
+- "Who is in it?" on the identification sheet for photographs and films (#251)
 
 ### Changed
 
-- The identification sheet no longer requires an account: a signed-out visitor gives a name and email instead
+- The identification sheet no longer requires an account: a signed-out visitor gives a name and email instead (#251)
 - Dismissing the system share sheet no longer copies the link (#250)
+- The duplicate-film card names the film already in the archive, with its host, place and date; the free-text place field wraps; the films invitation says a YouTube or Vimeo link is enough (#245)
+- `/people` no longer shows the past "Expected: Q1 2026" date (#276)
+
+### Fixed
+
+- Footer newsletter sign-up returned HTTP 500 on every submit, and a subscribe rejected by Resend was reported as a success (#258)
+- Pages without their own metadata (`/map`, `/people`, `/login` and others) declared the home page as their canonical URL and `og:url` (#258)
+- After a 401, the "don't return to auth pages" check looked for `/register` instead of `/signup` (#258)
+
+### Security
+
+- Next.js updated past CVE-2026-94483 (#254), then to 16.4.5 (#269); seroval and source-map-js updated past flagged advisories (#247)
 
 ### Removed
 
@@ -154,7 +170,8 @@ First public release of Nos Ilha — a community-driven cultural heritage hub fo
 - Disable Docker Compose auto-detection in production profile
 - Add `.sdkmanrc` for Java 25 version pinning
 
-[Unreleased]: https://github.com/deznode/nosilha/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/deznode/nosilha/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/deznode/nosilha/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/deznode/nosilha/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/deznode/nosilha/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/deznode/nosilha/commits/v1.0.0
