@@ -135,9 +135,9 @@ describe("MiniMapCanvas", () => {
         render(<MiniMapCanvas {...props} status={status} />);
 
         const dot = screen.getByTestId("mini-map-marker");
-        expect(dot).toHaveStyle({
-          background: `var(${STATUS_TOKENS[status]})`,
-        });
+        // Inline style, not toHaveStyle: jsdom 31 computes `background`,
+        // and an undefined custom property resolves to transparent there.
+        expect(dot.style.background).toBe(`var(${STATUS_TOKENS[status]})`);
       }
     );
 

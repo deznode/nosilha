@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 /**
  * Custom hook for responsive breakpoint detection using window.matchMedia
@@ -21,9 +21,10 @@ import { useSyncExternalStore } from "react";
  * - Server-safe with proper SSR handling
  */
 export function useMediaQuery(query: string): boolean {
-  return useSyncExternalStore(
-    // Subscribe function
-    (callback) => {
+  // Stable per query: an inline subscribe makes React unsubscribe and
+  // resubscribe on every render.
+  const subscribe = useCallback(
+    (callback: () => void) => {
       if (typeof window === "undefined") {
         return () => {};
       }
@@ -31,6 +32,11 @@ export function useMediaQuery(query: string): boolean {
       mediaQueryList.addEventListener("change", callback);
       return () => mediaQueryList.removeEventListener("change", callback);
     },
+    [query]
+  );
+
+  return useSyncExternalStore(
+    subscribe,
     // Get snapshot (client)
     () => {
       if (typeof window === "undefined") {
