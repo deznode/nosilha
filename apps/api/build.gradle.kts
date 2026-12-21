@@ -35,10 +35,6 @@ extra["kotlinLogging"] = "7.0.3"
 extra["springdocOpenApiVersion"] = "2.8.9"
 extra["springModulithVersion"] = "2.0.1"
 
-// Spring Boot 4.1.1 manages Tomcat 11.0.24, which has critical advisories fixed in 11.0.25
-// (FORM auth, DIGEST replay, access control). Remove once Boot manages >= 11.0.25.
-extra["tomcat.version"] = "11.0.26"
-
 // Override Spring Boot's testcontainers version for Docker 29+ compatibility
 extra["springAiVersion"] = "2.0.0-M2"
 
