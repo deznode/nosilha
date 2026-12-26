@@ -16,6 +16,7 @@ import com.nosilha.core.gallery.api.dto.R2ObjectDto
 import com.nosilha.core.gallery.repository.GalleryMediaRepository
 import com.nosilha.core.shared.exception.BusinessException
 import com.nosilha.core.shared.exception.ResourceNotFoundException
+import com.nosilha.core.shared.service.FrontendRevalidationService
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.stereotype.Service
@@ -39,6 +40,7 @@ private val logger = KotlinLogging.logger {}
 class R2AdminService(
     private val r2StorageService: R2StorageService?,
     private val repository: GalleryMediaRepository,
+    private val revalidationService: FrontendRevalidationService,
 ) {
     companion object {
         /** Image headers sit near the start, though a JPEG's can follow an embedded EXIF thumbnail. */
@@ -163,6 +165,10 @@ class R2AdminService(
             created.add(saved.id!!)
         }
 
+        if (created.isNotEmpty()) {
+            revalidationService.revalidateGallery()
+        }
+
         logger.info { "Batch upload confirmed: ${created.size} accepted, ${errors.size} rejected" }
 
         return BulkConfirmResponse(
@@ -271,6 +277,7 @@ class R2AdminService(
             logger.warn(ex) { "Race condition linking orphan $storageKey by admin $adminId" }
             throw BusinessException("Object $storageKey is already linked to another media record")
         }
+        revalidationService.revalidateGallery()
         logger.info { "Admin $adminId linked orphan $storageKey as media ${saved.id}" }
         return saved
     }
@@ -331,6 +338,10 @@ class R2AdminService(
                 else -> fillDimensions(r2, media)
             }
             if (reason == null) updated += id else errors += BatchErrorDto(mediaId = id, reason = reason)
+        }
+
+        if (updated.isNotEmpty()) {
+            revalidationService.revalidateGallery()
         }
 
         logger.info { "Dimension backfill: ${updated.size} filled, ${errors.size} rejected" }

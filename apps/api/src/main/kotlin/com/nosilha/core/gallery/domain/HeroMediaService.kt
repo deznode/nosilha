@@ -5,6 +5,7 @@ import com.nosilha.core.shared.events.EntryImageSubmittedEvent
 import com.nosilha.core.shared.events.HeroImagePromotedEvent
 import com.nosilha.core.shared.exception.BusinessException
 import com.nosilha.core.shared.exception.ResourceNotFoundException
+import com.nosilha.core.shared.service.FrontendRevalidationService
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.context.ApplicationEventPublisher
 import org.springframework.modulith.events.ApplicationModuleListener
@@ -33,6 +34,7 @@ private val REUSABLE_HERO_STATUSES = listOf(GalleryMediaStatus.ACTIVE, GalleryMe
 class HeroMediaService(
     private val repository: GalleryMediaRepository,
     private val eventPublisher: ApplicationEventPublisher,
+    private val revalidationService: FrontendRevalidationService,
 ) {
     /**
      * Makes an entry write's image the entry's hero, or removes the hero when the image was cleared.
@@ -62,7 +64,10 @@ class HeroMediaService(
         val current = currentHero(entryId)
 
         if (url == null) {
-            current?.let { demote(it) }
+            current?.let {
+                demote(it)
+                revalidationService.revalidateGallery()
+            }
             logger.info { "Entry $entryId image cleared; hero ${current?.id} returned to the archive" }
             return
         }
@@ -71,6 +76,7 @@ class HeroMediaService(
             if (status == GalleryMediaStatus.ACTIVE && current.status == GalleryMediaStatus.PENDING_REVIEW) {
                 current.status = GalleryMediaStatus.ACTIVE
                 repository.save(current)
+                revalidationService.revalidateGallery()
             }
             return
         }
@@ -86,6 +92,9 @@ class HeroMediaService(
                 }
         hero.role = MediaRole.HERO
         val saved = repository.save(hero)
+        if (saved.status == GalleryMediaStatus.ACTIVE || current?.status == GalleryMediaStatus.ACTIVE) {
+            revalidationService.revalidateGallery()
+        }
         logger.info { "Entry $entryId hero is now media ${saved.id}" }
     }
 
@@ -118,6 +127,7 @@ class HeroMediaService(
         currentHero(entryId)?.let { demote(it) }
         media.role = MediaRole.HERO
         repository.save(media)
+        revalidationService.revalidateGallery()
 
         eventPublisher.publishEvent(HeroImagePromotedEvent(entryId = entryId, mediaId = mediaId, promotedBy = adminId))
         logger.info { "Admin $adminId promoted media $mediaId to hero of entry $entryId" }
@@ -139,6 +149,7 @@ class HeroMediaService(
             throw BusinessException("Media $mediaId is not a hero image")
         }
         demote(media)
+        revalidationService.revalidateGallery()
         logger.info { "Admin $adminId removed hero media $mediaId" }
     }
 

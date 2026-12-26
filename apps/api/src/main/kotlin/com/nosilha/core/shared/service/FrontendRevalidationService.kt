@@ -3,6 +3,8 @@ package com.nosilha.core.shared.service
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
+import org.springframework.transaction.support.TransactionSynchronization
+import org.springframework.transaction.support.TransactionSynchronizationManager
 import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
@@ -38,27 +40,47 @@ class FrontendRevalidationService(
         .build()
 
     /**
-     * Triggers revalidation for every page that shows directory entries.
+     * Refreshes every page that shows directory entries.
      *
      * A record's page lives at `/<town>/<entry>` and the settlement, Stay and home
      * pages list records too (spec 034 FR-015); all of them carry the `directory`
      * cache tag, so one tag reaches every copy of the record.
+     *
+     * Settlement status is counted from published entries, so the `towns` tag goes too.
      */
-    fun revalidateDirectoryEntries() {
-        revalidate("""{"tag": "$DIRECTORY_TAG"}""", "tag $DIRECTORY_TAG")
-    }
+    fun revalidateDirectoryEntries() = revalidateTagsAfterCommit(DIRECTORY_TAG, TOWNS_TAG)
 
     /**
-     * Triggers revalidation for every page that shows gallery media.
+     * Refreshes every page that shows gallery media.
      *
      * The home, films, film, photographs, photograph and place record pages all carry
-     * the `gallery` cache tag (spec 038 T-13). The gallery's admin metadata, status,
-     * archive, EXIF and create paths and the YouTube sync call this; hero role changes,
-     * R2 batch uploads and AI-approved text do not yet, and reach the pages when their
-     * cache entries expire.
+     * the `gallery` cache tag (spec 038 T-13).
+     *
+     * Settlement status also depends on photographs and entry heroes, so the `towns` tag
+     * goes too.
      */
-    fun revalidateGallery() {
-        revalidate("""{"tag": "$GALLERY_TAG"}""", "tag $GALLERY_TAG")
+    fun revalidateGallery() = revalidateTagsAfterCommit(GALLERY_TAG, TOWNS_TAG)
+
+    /** Refreshes every page that shows settlements or their documentation status. */
+    fun revalidateTowns() = revalidateTagsAfterCommit(TOWNS_TAG)
+
+    /**
+     * Revalidates [tags] once the current transaction commits, or at once outside one.
+     *
+     * Waiting keeps the frontend from refetching and caching the old row, and a rolled-back
+     * change never triggers a revalidation.
+     */
+    private fun revalidateTagsAfterCommit(vararg tags: String) {
+        val send = { tags.forEach { revalidate("""{"tag": "$it"}""", "tag $it") } }
+        if (!TransactionSynchronizationManager.isSynchronizationActive()) {
+            send()
+            return
+        }
+        TransactionSynchronizationManager.registerSynchronization(
+            object : TransactionSynchronization {
+                override fun afterCommit() = send()
+            },
+        )
     }
 
     /**
@@ -115,5 +137,8 @@ class FrontendRevalidationService(
 
         /** The cache tag every page showing gallery media carries. */
         const val GALLERY_TAG = "gallery"
+
+        /** The cache tag every page reading settlements or their status carries. */
+        const val TOWNS_TAG = "towns"
     }
 }

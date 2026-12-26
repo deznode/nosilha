@@ -142,6 +142,8 @@ class DirectoryEntryService(
 
         if (!request.imageUrl.isNullOrBlank()) submitImage(savedEntry, request.imageUrl)
 
+        revalidationService.revalidateDirectoryEntries()
+
         return savedEntry.toDtoWithHero()
     }
 
@@ -349,6 +351,10 @@ class DirectoryEntryService(
 
         submitImage(updatedEntry, request.imageUrl)
 
+        if (updatedEntry.status == DirectoryEntryStatus.PUBLISHED) {
+            revalidationService.revalidateDirectoryEntries()
+        }
+
         return updatedEntry.toDtoWithHero()
     }
 
@@ -371,6 +377,8 @@ class DirectoryEntryService(
         eventPublisher.publishEvent(
             DirectoryEntryDeletedEvent(entryId = id),
         )
+
+        revalidationService.revalidateDirectoryEntries()
     }
 
     /**
@@ -655,6 +663,7 @@ class DirectoryEntryService(
 
         logger.info { "Updating directory entry $id status from ${entry.status} to $status" }
 
+        val previousStatus = entry.status
         entry.status = status
         entry.adminNotes = adminNotes
         entry.reviewedBy = reviewedBy
@@ -662,7 +671,8 @@ class DirectoryEntryService(
 
         val saved = repository.save(entry)
 
-        if (status == DirectoryEntryStatus.PUBLISHED) {
+        // Only an entry entering or leaving PUBLISHED changes a public page.
+        if (previousStatus == DirectoryEntryStatus.PUBLISHED || status == DirectoryEntryStatus.PUBLISHED) {
             revalidationService.revalidateDirectoryEntries()
         }
 
