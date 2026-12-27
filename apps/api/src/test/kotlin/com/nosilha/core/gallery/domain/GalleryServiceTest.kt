@@ -28,6 +28,7 @@ class GalleryServiceTest {
         repository = repository,
         archiveQueries = mock(),
         userProfileQueryService = userProfileQueryService,
+        revalidationService = mock(),
         meterRegistry = meterRegistry,
     )
 

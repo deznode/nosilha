@@ -26,8 +26,6 @@ import org.springframework.context.ApplicationEventPublisher
 import org.springframework.data.domain.PageRequest
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import org.springframework.transaction.support.TransactionSynchronization
-import org.springframework.transaction.support.TransactionSynchronizationManager
 import java.math.BigDecimal
 import java.time.Instant
 import java.util.UUID
@@ -244,7 +242,7 @@ class GalleryModerationService(
 
         // Only a record entering or leaving ACTIVE changes a public page.
         if (previousStatus == GalleryMediaStatus.ACTIVE || savedMedia.status == GalleryMediaStatus.ACTIVE) {
-            revalidateGalleryAfterCommit()
+            revalidationService.revalidateGallery()
         }
 
         val displayNames = resolveDisplayNames(listOf(savedMedia))
@@ -316,7 +314,7 @@ class GalleryModerationService(
 
         logger.info { "Gallery media metadata updated: id=$id, type=${media.mediaSource}" }
 
-        revalidateGalleryAfterCommit()
+        revalidationService.revalidateGallery()
 
         val displayNames = resolveDisplayNames(listOf(saved))
         return saved.toDto(displayNames)
@@ -360,6 +358,10 @@ class GalleryModerationService(
                     updated++
                 }
             }
+        }
+
+        if (updated > 0) {
+            revalidationService.revalidateGallery()
         }
 
         logger.info { "Admin $performedBy stamped 'not known' on $updated records, skipped $skippedFlagged flagged" }
@@ -432,7 +434,7 @@ class GalleryModerationService(
 
         logger.info { "Gallery media archived: id=$id, type=${media.mediaSource}, performedBy=$performedBy" }
 
-        revalidateGalleryAfterCommit()
+        revalidationService.revalidateGallery()
     }
 
     /**
@@ -480,7 +482,7 @@ class GalleryModerationService(
 
         // Created ACTIVE, so it is public at once: /films, the home strip and the films band.
         if (revalidate) {
-            revalidateGalleryAfterCommit()
+            revalidationService.revalidateGallery()
         }
 
         val displayName = userProfileQueryService.findDisplayName(adminId)
@@ -679,31 +681,11 @@ class GalleryModerationService(
 
         // Coordinates and date decide a public photograph's place and date line (spec 038).
         if (saved.status == GalleryMediaStatus.ACTIVE) {
-            revalidateGalleryAfterCommit()
+            revalidationService.revalidateGallery()
         }
 
         val displayNames = resolveDisplayNames(listOf(saved))
         return saved.toDto(displayNames)
-    }
-
-    /**
-     * Revalidates the frontend's `gallery` tag once the current transaction commits (spec 038 T-13).
-     *
-     * Deferring to after commit keeps the frontend from refetching the old row, and a
-     * rolled-back change never triggers a revalidation. Outside a transaction it runs at once.
-     */
-    private fun revalidateGalleryAfterCommit() {
-        if (!TransactionSynchronizationManager.isSynchronizationActive()) {
-            revalidationService.revalidateGallery()
-            return
-        }
-        TransactionSynchronizationManager.registerSynchronization(
-            object : TransactionSynchronization {
-                override fun afterCommit() {
-                    revalidationService.revalidateGallery()
-                }
-            },
-        )
     }
 
     private fun resolveDisplayNames(mediaList: List<GalleryMedia>): Map<UUID, String> {

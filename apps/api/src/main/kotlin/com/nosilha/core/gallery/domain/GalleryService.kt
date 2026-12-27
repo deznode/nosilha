@@ -23,6 +23,7 @@ import com.nosilha.core.shared.events.MediaAnalysisCompletedEvent
 import com.nosilha.core.shared.events.MediaAnalysisFailedEvent
 import com.nosilha.core.shared.exception.RateLimitExceededException
 import com.nosilha.core.shared.exception.consumeOrThrow
+import com.nosilha.core.shared.service.FrontendRevalidationService
 import io.github.bucket4j.Bucket
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.micrometer.core.instrument.Counter
@@ -67,6 +68,7 @@ class GalleryService(
     private val repository: GalleryMediaRepository,
     private val archiveQueries: GalleryArchiveQueries,
     private val userProfileQueryService: UserProfileQueryService,
+    private val revalidationService: FrontendRevalidationService,
     meterRegistry: MeterRegistry,
 ) {
     companion object {
@@ -1050,6 +1052,10 @@ class GalleryService(
         promoteAiContent(media, event)
 
         repository.save(media)
+
+        if (media.status == GalleryMediaStatus.ACTIVE) {
+            revalidationService.revalidateGallery()
+        }
 
         logger.info {
             "Applied approved AI results to media ${event.mediaId} " +

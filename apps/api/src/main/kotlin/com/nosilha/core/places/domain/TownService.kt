@@ -3,6 +3,7 @@ package com.nosilha.core.places.domain
 import com.nosilha.core.places.repository.TownRepository
 import com.nosilha.core.shared.api.TownDto
 import com.nosilha.core.shared.exception.ResourceNotFoundException
+import com.nosilha.core.shared.service.FrontendRevalidationService
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
 import org.springframework.stereotype.Service
@@ -18,10 +19,12 @@ import java.util.*
  * It handles JSON serialization for highlights and gallery arrays.
  *
  * @param repository The repository for accessing town data.
+ * @param revalidationService Refreshes the public pages after a town changes.
  */
 @Service
 class TownService(
     private val repository: TownRepository,
+    private val revalidationService: FrontendRevalidationService,
 ) {
     private val objectMapper = jacksonObjectMapper()
 
@@ -115,6 +118,7 @@ class TownService(
             }
 
         val savedTown = repository.save(town)
+        revalidationService.revalidateTowns()
         return savedTown.toDto()
     }
 
@@ -176,6 +180,7 @@ class TownService(
         }
 
         val updatedTown = repository.save(existingTown)
+        revalidationService.revalidateTowns()
         return updatedTown.toDto()
     }
 
@@ -191,6 +196,7 @@ class TownService(
             throw ResourceNotFoundException("Town with ID '$id' not found.")
         }
         repository.deleteById(id)
+        revalidationService.revalidateTowns()
     }
 
     /**

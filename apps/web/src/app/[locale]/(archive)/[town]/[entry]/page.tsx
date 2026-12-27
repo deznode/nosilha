@@ -68,6 +68,7 @@ export default async function PlacePage({ params }: PlacePageProps) {
 async function cachedPlaceRecord(townSlug: string, entrySlug: string) {
   "use cache";
   cacheLife("entry");
+  cacheTag("towns");
   cacheTag("directory");
   cacheTag("gallery");
 
