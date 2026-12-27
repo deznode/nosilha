@@ -141,6 +141,13 @@ class SecurityConfig(
                     .hasRole("ADMIN")
                     .requestMatchers(HttpMethod.DELETE, "/api/v1/directory/**")
                     .hasRole("ADMIN")
+                    // Settlements are admin-only to write
+                    .requestMatchers(HttpMethod.POST, "/api/v1/towns/**")
+                    .hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.PUT, "/api/v1/towns/**")
+                    .hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.DELETE, "/api/v1/towns/**")
+                    .hasRole("ADMIN")
                     // Text AI endpoints - require authentication
                     .requestMatchers("/api/v1/ai/**")
                     .hasAnyRole("USER", "ADMIN", "authenticated")
